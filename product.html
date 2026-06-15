@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — The Closet Hub</title>
+<meta name="description" content="Product detail at The Closet Hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* Product detail specific styles */
+  .product-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 60px 0 80px;
+  }
+  
+  /* Gallery */
+  .product-gallery {
+    position: sticky;
+    top: 100px;
+  }
+  
+  .main-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    background: var(--soft);
+    margin-bottom: 16px;
+    cursor: zoom-in;
+  }
+  
+  .thumbnail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  
+  .thumbnail {
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    background: var(--soft);
+  }
+  
+  .thumbnail:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+  }
+  
+  .thumbnail.active {
+    opacity: 1;
+    border: 2px solid var(--accent);
+  }
+  
+  /* Product info */
+  .product-info {
+    padding-top: 0;
+  }
+  
+  .product-category {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  
+  .product-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  
+  .product-price {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  
+  .product-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 32px;
+  }
+  
+  /* Size selector */
+  .size-section {
+    margin-bottom: 24px;
+  }
+  
+  .size-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  
+  .size-label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  
+  .size-guide {
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+  .size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .size-btn {
+    min-width: 56px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .size-btn:hover {
+    border-color: var(--ink);
+  }
+  
+  .size-btn.selected {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  
+  .size-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  
+  /* Quantity selector */
+  .quantity-section {
+    margin-bottom: 32px;
+  }
+  
+  .quantity-label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: block;
+  }
+  
+  .quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+  }
+  
+  .quantity-btn {
+    width: 48px;
+    height: 48px;
+    background: white;
+    border: none;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .quantity-btn:hover {
+    background: var(--soft);
+  }
+  
+  .quantity-value {
+    width: 60px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  /* Action buttons */
+  .action-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  
+  .add-to-cart-btn {
+    flex: 2;
+    padding: 18px 24px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .add-to-cart-btn:hover {
+    background: var(--accent);
+  }
+  
+  .wishlist-btn {
+    flex: 1;
+    padding: 18px 24px;
+    background: white;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .wishlist-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  
+  .wishlist-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+  
+  .wishlist-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+  }
+  
+  .wishlist-btn.active svg {
+    fill: white;
+  }
+  
+  /* Product meta */
+  .product-meta {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  
+  .meta-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  
+  .meta-label {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  
+  .meta-value {
+    color: var(--muted);
+  }
+  
+  /* You may also like section */
+  .related-section {
+    padding: 60px 0;
+    border-top: 1px solid var(--line);
+  }
+  
+  .related-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .related-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+  
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: 20px 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  .breadcrumb a {
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  
+  .breadcrumb a:hover {
+    color: var(--accent);
+  }
+  
+  .breadcrumb span {
+    margin: 0 8px;
+  }
+  
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--ink);
+    color: white;
+    padding: 14px 24px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+    z-index: 200;
+    border-radius: 40px;
+  }
+  
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* Zoom modal */
+  .zoom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  
+  .zoom-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+  }
+  
+  .zoom-modal.active {
+    display: flex;
+  }
+  
+  /* Responsive */
+  @media (max-width: 860px) {
+    .product-detail {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 32px 0 60px;
+    }
+    
+    .product-gallery {
+      position: static;
+    }
+    
+    .product-title {
+      font-size: 36px;
+    }
+    
+    .related-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .action-buttons {
+      flex-direction: column;
+    }
+    
+    .size-options {
+      gap: 8px;
+    }
+    
+    .size-btn {
+      min-width: 48px;
+      padding: 10px 14px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* Skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  .skeleton-image {
+    aspect-ratio: 1/1;
+    width: 100%;
+  }
+  
+  .skeleton-text {
+    height: 20px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+  }
+  
+  .skeleton-title {
+    height: 48px;
+    width: 70%;
+    margin-bottom: 16px;
+  }
+  
+  /* Back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .back-to-top.show {
+    display: flex;
+  }
+  
+  .back-to-top:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+  }
+  
+  /* Progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--accent);
+    z-index: 1001;
+    transition: width 0.1s ease;
+  }
+  
+  /* Free shipping message */
+  .free-shipping-msg {
+    font-size: 11px;
+    color: var(--accent);
+    text-align: center;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"></div>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</div>
+
+<!-- Zoom Modal -->
+<div class="zoom-modal" id="zoomModal">
+  <img id="zoomImage" src="" alt="Zoomed product">
+</div>
+
+<!-- Announcement Bar -->
+<div class="announce">
+  <strong>LAST DAY</strong> Get $20 off $99+ orders · Use code: SUMMER · Ends in <span id="countdown">00:00:00</span>
+  <a href="shop.html">Shop Now →</a>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header__bar">
+    <a href="index.html" class="brand">The Closet<span>.</span>Hub</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="shop.html?cat=sneakers">Sneakers</a>
+      <a href="shop.html?cat=tees">Tees</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="icon-btn hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <a href="shop.html">Shop</a>
+    <span>/</span>
+    <span id="breadcrumbCategory">—</span>
+  </div>
+
+  <!-- Product Detail Section with Skeleton -->
+  <div id="productSkeleton">
+    <div class="product-detail">
+      <div class="skeleton skeleton-image"></div>
+      <div>
+        <div class="skeleton skeleton-text" style="width: 30%"></div>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-text" style="width: 40%"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text" style="width: 80%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="productContent" style="display: none;">
+    <div class="product-detail">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <img class="main-image" id="mainImage" src="" alt="">
+        <div class="thumbnail-grid" id="thumbnailGrid"></div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <span class="product-category" id="productCategory">—</span>
+        <h1 class="product-title" id="productTitle">—</h1>
+        <div class="product-price" id="productPrice">—</div>
+        <div class="product-description" id="productDescription">
+          A heavyweight piece from The Closet Hub's curated rotation. Cut from quality fabrics, finished for everyday wear. Order in USD, ships within Harare in 24h and to the rest of Zimbabwe in 2–4 business days.
+        </div>
+
+        <!-- Size Selector -->
+        <div class="size-section">
+          <div class="size-header">
+            <span class="size-label">Select size</span>
+            <span class="size-guide" onclick="alert('Size guide: XS=34, S=36, M=38, L=40, XL=42')">Size guide →</span>
+          </div>
+          <div class="size-options" id="sizeOptions">
+            <button class="size-btn" data-size="XS">XS</button>
+            <button class="size-btn" data-size="S">S</button>
+            <button class="size-btn" data-size="M">M</button>
+            <button class="size-btn" data-size="L">L</button>
+            <button class="size-btn" data-size="XL">XL</button>
+          </div>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="quantity-section">
+          <span class="quantity-label">Quantity</span>
+          <div class="quantity-selector">
+            <button class="quantity-btn" id="qtyDec">−</button>
+            <span class="quantity-value" id="qtyValue">1</span>
+            <button class="quantity-btn" id="qtyInc">+</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="add-to-cart-btn" id="addToCartBtn">Add to bag →</button>
+          <button class="wishlist-btn" id="wishlistBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Save
+          </button>
+        </div>
+
+        <!-- Product Meta -->
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">Shipping</span>
+            <span class="meta-value">Free within Harare on orders US$50+</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Returns</span>
+            <span class="meta-value">7 days for unworn items</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Payment</span>
+            <span class="meta-value">Cash, EcoCash, Bank transfer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- You May Also Like Section -->
+  <div class="related-section" id="relatedSection" style="display: none;">
+    <div class="related-header">
+      <h2>You may also like</h2>
+      <a href="shop.html" class="section__link">View all →</a>
+    </div>
+    <div class="related-grid" id="relatedGrid"></div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="brand">The Closet<span>.</span>Hub</div>
+        <p>Harare's home for fresh streetwear essentials. Locally curated, globally inspired.</p>
+        <form class="newsletter" id="newsletterForm" onsubmit="event.preventDefault(); handleNewsletter(this);">
+          <input type="email" required placeholder="Your email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <div id="newsletterMsg" style="font-size:11px;margin-top:8px;display:none"></div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?cat=sneakers">Sneakers</a>
+        <a href="shop.html?cat=tees">Tees</a>
+        <a href="shop.html?cat=accessories">Accessories</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Contact</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="about.html">Our story</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="footer__sub">
+      <span>© <script>document.write(new Date().getFullYear())</script> The Closet Hub · Harare, Zimbabwe</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<aside class="drawer" aria-hidden="true">
+  <div class="drawer__overlay"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h3>Your bag</h3>
+      <button class="icon-btn" data-close-cart aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="total"><span>Total</span><span>US$0.00</span></div>
+      <div id="freeShippingMsg" class="free-shipping-msg"></div>
+      <button class="btn" onclick="alert('Demo checkout — wire to your payment provider')">Checkout →</button>
+    </div>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Get product ID from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const productId = urlParams.get('id') || PRODUCTS[0].id;
+  const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+  
+  // State
+  let selectedSize = null;
+  let quantity = 1;
+  let isInWishlist = false;
+  
+  // DOM elements
+  const skeleton = document.getElementById('productSkeleton');
+  const content = document.getElementById('productContent');
+  const relatedSection = document.getElementById('relatedSection');
+  
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) progressBar.style.width = scrolled + '%';
+  });
+  
+  // Back to top
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+  
+  // Countdown
+  function startCountdown() {
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+    const cd = document.getElementById('countdown');
+    if (!cd) return;
+    function tick() {
+      const diff = Math.max(0, end - new Date());
+      const h = String(Math.floor(diff / 3.6e6)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3.6e6) / 6e4)).padStart(2, '0');
+      const s = String(Math.floor((diff % 6e4) / 1e3)).padStart(2, '0');
+      cd.textContent = `${h}:${m}:${s}`;
+    }
+    tick(); setInterval(tick, 1000);
+  }
+  startCountdown();
+  
+  // Populate product data
+  function populateProduct() {
+    document.title = `${product.name} — The Closet Hub`;
+    document.getElementById('breadcrumbCategory').textContent = product.category;
+    document.getElementById('productCategory').textContent = product.category;
+    document.getElementById('productTitle').textContent = product.name;
+    document.getElementById('productPrice').textContent = `US$${product.price.toFixed(2)}`;
+    document.getElementById('mainImage').src = product.image;
+    document.getElementById('mainImage').alt = product.name;
+    
+    // Thumbnails (using same image for demo - in production you'd have multiple)
+    const thumbGrid = document.getElementById('thumbnailGrid');
+    thumbGrid.innerHTML = `
+      <img class="thumbnail active" src="${product.image}" alt="Thumbnail 1" onclick="changeImage(this.src, this)">
+      <img class="thumbnail" src="${product.image}" alt="Thumbnail 2" onclick="changeImage(this.src, this)">
+      <img class="thumbnail" src="${product.image}" alt="Thumbnail 3" onclick="changeImage(this.src, this)">
+      <img class="thumbnail" src="${product.image}" alt="Thumbnail 4" onclick="changeImage(this.src, this)">
+    `;
+  }
+  
+  // Change main image
+  window.changeImage = function(src, element) {
+    document.getElementById('mainImage').src = src;
+    document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+    element.classList.add('active');
+  };
+  
+  // Image zoom
+  const mainImage = document.getElementById('mainImage');
+  const zoomModal = document.getElementById('zoomModal');
+  const zoomImage = document.getElementById('zoomImage');
+  
+  if (mainImage) {
+    mainImage.addEventListener('click', () => {
+      zoomImage.src = mainImage.src;
+      zoomModal.classList.add('active');
+    });
+  }
+  
+  if (zoomModal) {
+    zoomModal.addEventListener('click', () => {
+      zoomModal.classList.remove('active');
+    });
+  }
+  
+  // Size selection
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('disabled')) return;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSize = btn.dataset.size;
+    });
+  });
+  
+  // Quantity
+  const qtyValue = document.getElementById('qtyValue');
+  const qtyDec = document.getElementById('qtyDec');
+  const qtyInc = document.getElementById('qtyInc');
+  
+  qtyDec.addEventListener('click', () => {
+    if (quantity > 1) {
+      quantity--;
+      qtyValue.textContent = quantity;
+    }
+  });
+  
+  qtyInc.addEventListener('click', () => {
+    quantity++;
+    qtyValue.textContent = quantity;
+  });
+  
+  // Add to cart
+  const addToCartBtn = document.getElementById('addToCartBtn');
+  addToCartBtn.addEventListener('click', () => {
+    if (!selectedSize) {
+      toast('Please select a size');
+      return;
+    }
+    addToCart(product, { size: selectedSize, qty: quantity });
+    toast(`${product.name} added to bag`);
+  });
+  
+  // Wishlist
+  const wishlistBtn = document.getElementById('wishlistBtn');
+  
+  function checkWishlistStatus() {
+    const wishlist = JSON.parse(localStorage.getItem('tch_wishlist') || '[]');
+    isInWishlist = wishlist.includes(product.id);
+    if (isInWishlist) {
+      wishlistBtn.classList.add('active');
+    } else {
+      wishlistBtn.classList.remove('active');
+    }
+  }
+  
+  wishlistBtn.addEventListener('click', () => {
+    let wishlist = JSON.parse(localStorage.getItem('tch_wishlist') || '[]');
+    if (isInWishlist) {
+      wishlist = wishlist.filter(id => id !== product.id);
+      toast('Removed from wishlist');
+    } else {
+      wishlist.push(product.id);
+      toast('Saved to wishlist');
+    }
+    localStorage.setItem('tch_wishlist', JSON.stringify(wishlist));
+    isInWishlist = !isInWishlist;
+    wishlistBtn.classList.toggle('active');
+  });
+  
+  // Related products
+  function renderRelatedProducts() {
+    const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+    const grid = document.getElementById('relatedGrid');
+    
+    if (related.length === 0) {
+      relatedSection.style.display = 'none';
+      return;
+    }
+    
+    grid.innerHTML = related.map((p, i) => {
+      const isSoldOut = i === 1;
+      return `
+        <div class="card" data-product-id="${p.id}" onclick="window.location.href='product.html?id=${p.id}'">
+          <div class="card__img-wrap">
+            <img loading="lazy" src="${p.image}" alt="${p.name}">
+            <span class="card__badge">${p.category}</span>
+            ${isSoldOut ? '<div class="sold-out-badge">sold out</div>' : ''}
+            <div class="card__wishlist" onclick="event.stopPropagation(); toggleWishlist(this, '${p.id}')">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            ${!isSoldOut ? `<button class="card__quick-add" onclick="event.stopPropagation(); quickAddToCart('${p.id}', '${p.name}', ${p.price}, '${p.image}')">Quick add</button>` : ''}
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">${p.name}</h3>
+            <p class="card__price">${money(p.price)}</p>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    loadRelatedWishlistStates();
+  }
+  
+  function loadRelatedWishlistStates() {
+    const wishlist = JSON.parse(localStorage.getItem('tch_wishlist') || '[]');
+    document.querySelectorAll('#relatedGrid .card__wishlist').forEach(el => {
+      const card = el.closest('.card');
+      const id = card?.dataset.productId;
+      if (id && wishlist.includes(id)) el.classList.add('active');
+    });
+  }
+  
+  window.toggleWishlist = function(el, productId) {
+    let wishlist = JSON.parse(localStorage.getItem('tch_wishlist') || '[]');
+    if (el.classList.contains('active')) {
+      wishlist = wishlist.filter(id => id !== productId);
+      el.classList.remove('active');
+      toast('Removed from wishlist');
+    } else {
+      wishlist.push(productId);
+      el.classList.add('active');
+      toast('Saved to wishlist');
+    }
+    localStorage.setItem('tch_wishlist', JSON.stringify(wishlist));
+  };
+  
+  window.quickAddToCart = function(id, name, price, image) {
+    addToCart({ id, name, price, image }, { qty: 1 });
+    toast(`${name} added to bag`);
+  };
+  
+  // Toast function
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.className = 'toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  
+  // Newsletter handler
+  window.handleNewsletter = function(form) {
+    const email = form.querySelector('input').value;
+    const msg = document.getElementById('newsletterMsg');
+    let subscribers = JSON.parse(localStorage.getItem('tch_newsletter') || '[]');
+    if (subscribers.includes(email)) {
+      msg.textContent = 'Already subscribed';
+      msg.style.color = '#ff6b6b';
+    } else {
+      subscribers.push(email);
+      localStorage.setItem('tch_newsletter', JSON.stringify(subscribers));
+      msg.textContent = 'Subscribed! Check your inbox for 10% off.';
+      msg.style.color = '#4ade80';
+      form.querySelector('input').value = '';
+    }
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+  };
+  
+  // Free shipping message in cart
+  function updateFreeShippingMessage() {
+    const cart = getCart();
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const msg = document.getElementById('freeShippingMsg');
+    if (!msg) return;
+    if (total >= 50) {
+      msg.textContent = 'You qualify for free shipping';
+    } else {
+      msg.textContent = `Add US$${(50 - total).toFixed(2)} more for free shipping`;
+    }
+  }
+  
+  const originalRenderCart = window.renderCart;
+  window.renderCart = function() {
+    if (originalRenderCart) originalRenderCart();
+    updateFreeShippingMessage();
+  };
+  
+  // Initialize page
+  setTimeout(() => {
+    populateProduct();
+    renderRelatedProducts();
+    checkWishlistStatus();
+    content.style.display = 'block';
+    relatedSection.style.display = 'block';
+    skeleton.style.display = 'none';
+    updateFreeShippingMessage();
+  }, 300);
+</script>
+</body>
+</html>

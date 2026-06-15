@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop — The Closet Hub</title>
+<meta name="description" content="Browse all streetwear, sneakers, tees and accessories from The Closet Hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* Shop page specific styles */
+  .shop-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 48px;
+    padding: 40px 0 80px;
+  }
+  
+  /* Filters sidebar */
+  .filters {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  
+  .filters h4 {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 24px 0 16px;
+    color: var(--ink);
+  }
+  
+  .filters h4:first-of-type {
+    margin-top: 0;
+  }
+  
+  .filter-group {
+    margin-bottom: 32px;
+  }
+  
+  .filter-group label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  
+  .filter-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  
+  .price-range {
+    margin: 16px 0;
+  }
+  
+  .price-range input {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  
+  .price-value {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  
+  /* Shop header */
+  .shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .shop-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  
+  .shop-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  
+  .shop-controls select {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    background: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  
+  .result-count {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  
+  /* Product grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 20px;
+  }
+  
+  @media (max-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 860px) {
+    .shop-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    
+    .filters {
+      position: static;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+    
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    
+    .filter-group label {
+      padding: 0;
+    }
+    
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 12px;
+    }
+    
+    .shop-header h1 {
+      font-size: 36px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* Card styles (matching index) */
+  .card {
+    display: block;
+    position: relative;
+  }
+  
+  .card__img-wrap {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: var(--soft);
+  }
+  
+  .card__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .card:hover .card__img-wrap img {
+    transform: scale(1.05);
+  }
+  
+  .card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255,255,255,0.95);
+    color: var(--ink);
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    z-index: 2;
+  }
+  
+  .card__quick-add {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 2;
+  }
+  
+  .card:hover .card__quick-add {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .card__quick-add:hover {
+    background: var(--accent);
+  }
+  
+  .card__wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2;
+  }
+  
+  .card__wishlist:hover {
+    transform: scale(1.1);
+  }
+  
+  .card__wishlist svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #333;
+    stroke-width: 2;
+  }
+  
+  .card__wishlist.active svg {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  
+  .sold-out-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  
+  .card__body {
+    padding: 14px 4px 0;
+  }
+  
+  .card__title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  
+  .card__price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+  
+  .empty-state p {
+    margin-bottom: 20px;
+  }
+  
+  /* Skeleton loader */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  .skeleton-card {
+    aspect-ratio: 1/1;
+    width: 100%;
+  }
+  
+  /* Back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .back-to-top.show {
+    display: flex;
+  }
+  
+  .back-to-top:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+  }
+  
+  /* Progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--accent);
+    z-index: 1001;
+    transition: width 0.1s ease;
+  }
+  
+  /* Free shipping message */
+  .free-shipping-msg {
+    font-size: 11px;
+    color: var(--accent);
+    text-align: center;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"></div>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</div>
+
+<!-- Announcement Bar -->
+<div class="announce">
+  <strong>LAST DAY</strong> Get $20 off $99+ orders · Use code: SUMMER · Ends in <span id="countdown">00:00:00</span>
+  <a href="shop.html">Shop Now →</a>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header__bar">
+    <a href="index.html" class="brand">The Closet<span>.</span>Hub</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="shop.html?cat=sneakers">Sneakers</a>
+      <a href="shop.html?cat=tees">Tees</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="icon-btn hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+  <div class="shop-header">
+    <h1>Shop all</h1>
+    <div class="shop-controls">
+      <span class="result-count" id="resultCount">24 products</span>
+      <select id="sortBy">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A to Z</option>
+        <option value="name-desc">Name: Z to A</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <!-- Filters Sidebar -->
+    <aside class="filters">
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label>
+          <input type="checkbox" data-category="sneakers"> Sneakers
+        </label>
+        <label>
+          <input type="checkbox" data-category="tees"> Tees
+        </label>
+        <label>
+          <input type="checkbox" data-category="outerwear"> Outerwear
+        </label>
+        <label>
+          <input type="checkbox" data-category="jerseys"> Jerseys
+        </label>
+        <label>
+          <input type="checkbox" data-category="accessories"> Accessories
+        </label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price range</h4>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="0" max="100" value="100" step="5">
+        </div>
+        <div class="price-value">Up to: US$<span id="priceValue">100</span></div>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <div>
+      <div id="productGridSkeleton" class="product-grid">
+        <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+      </div>
+      <div id="productGrid" class="product-grid" style="display:none"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="brand">The Closet<span>.</span>Hub</div>
+        <p>Harare's home for fresh streetwear essentials. Locally curated, globally inspired.</p>
+        <form class="newsletter" id="newsletterForm" onsubmit="event.preventDefault(); handleNewsletter(this);">
+          <input type="email" required placeholder="Your email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <div id="newsletterMsg" style="font-size:11px;margin-top:8px;display:none"></div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?cat=sneakers">Sneakers</a>
+        <a href="shop.html?cat=tees">Tees</a>
+        <a href="shop.html?cat=accessories">Accessories</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Contact</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="about.html">Our story</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="footer__sub">
+      <span>© <script>document.write(new Date().getFullYear())</script> The Closet Hub · Harare, Zimbabwe</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<aside class="drawer" aria-hidden="true">
+  <div class="drawer__overlay"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h3>Your bag</h3>
+      <button class="icon-btn" data-close-cart aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="total"><span>Total</span><span>US$0.00</span></div>
+      <div id="freeShippingMsg" class="free-shipping-msg"></div>
+      <button class="btn" onclick="alert('Demo checkout — wire to your payment provider')">Checkout →</button>
+    </div>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Global state for filtering
+  let activeCategories = new Set();
+  let maxPrice = 100;
+  let currentSort = 'featured';
+  
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) progressBar.style.width = scrolled + '%';
+  });
+  
+  // Back to top
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+  
+  // Countdown
+  function startCountdown() {
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+    const cd = document.getElementById('countdown');
+    if (!cd) return;
+    function tick() {
+      const diff = Math.max(0, end - new Date());
+      const h = String(Math.floor(diff / 3.6e6)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3.6e6) / 6e4)).padStart(2, '0');
+      const s = String(Math.floor((diff % 6e4) / 1e3)).padStart(2, '0');
+      cd.textContent = `${h}:${m}:${s}`;
+    }
+    tick(); setInterval(tick, 1000);
+  }
+  startCountdown();
+  
+  // Product card renderer (matches index)
+  function renderProductCard(p, index) {
+    const isSoldOut = index === 3 || index === 7;
+    return `
+      <div class="card" data-product-id="${p.id}" data-product-name="${p.name}" data-product-price="${p.price}" data-product-image="${p.image}" data-product-category="${p.category}">
+        <div class="card__img-wrap">
+          <img loading="lazy" src="${p.image}" alt="${p.name}">
+          <span class="card__badge">${p.category}</span>
+          ${isSoldOut ? '<div class="sold-out-badge">sold out</div>' : ''}
+          <div class="card__wishlist" onclick="event.preventDefault(); toggleWishlist(this, '${p.id}')">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          ${!isSoldOut ? `<button class="card__quick-add" onclick="event.preventDefault(); quickAddToCart('${p.id}', '${p.name}', ${p.price}, '${p.image}')">Quick add</button>` : ''}
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">${p.name}</h3>
+          <p class="card__price">${money(p.price)}</p>
+        </div>
+      </div>`;
+  }
+  
+  // Filter and sort products
+  function filterAndSortProducts() {
+    let filtered = PRODUCTS.filter(p => {
+      if (activeCategories.size > 0 && !activeCategories.has(p.category)) return false;
+      if (p.price > maxPrice) return false;
+      return true;
+    });
+    
+    switch (currentSort) {
+      case 'price-asc':
+        filtered.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-desc':
+        filtered.sort((a, b) => b.price - a.price);
+        break;
+      case 'name-asc':
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      case 'name-desc':
+        filtered.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+      default:
+        // featured - keep original order
+        break;
+    }
+    
+    return filtered;
+  }
+  
+  // Render products
+  function renderProducts() {
+    const filtered = filterAndSortProducts();
+    const grid = document.getElementById('productGrid');
+    const resultCount = document.getElementById('resultCount');
+    
+    if (resultCount) {
+      resultCount.textContent = `${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+    }
+    
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="empty-state"><p>No products match your filters.</p></div>';
+      return;
+    }
+    
+    grid.innerHTML = filtered.map((p, i) => renderProductCard(p, i)).join('');
+    loadWishlistStates();
+  }
+  
+  // Quick add to cart
+  window.quickAddToCart = function(id, name, price, image) {
+    addToCart({ id, name, price, image }, { qty: 1 });
+    toast(`${name} added to bag`);
+  };
+  
+  // Wishlist functions
+  window.toggleWishlist = function(el, productId) {
+    let wishlist = JSON.parse(localStorage.getItem('tch_wishlist') || '[]');
+    if (el.classList.contains('active')) {
+      wishlist = wishlist.filter(id => id !== productId);
+      el.classList.remove('active');
+      toast('Removed from wishlist');
+    } else {
+      wishlist.push(productId);
+      el.classList.add('active');
+      toast('Saved to wishlist');
+    }
+    localStorage.setItem('tch_wishlist', JSON.stringify(wishlist));
+  };
+  
+  function loadWishlistStates() {
+    const wishlist = JSON.parse(localStorage.getItem('tch_wishlist') || '[]');
+    document.querySelectorAll('.card__wishlist').forEach(el => {
+      const card = el.closest('.card');
+      const id = card?.dataset.productId;
+      if (id && wishlist.includes(id)) el.classList.add('active');
+    });
+  }
+  
+  // Category filter listeners
+  document.querySelectorAll('[data-category]').forEach(cb => {
+    cb.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        activeCategories.add(e.target.value);
+      } else {
+        activeCategories.delete(e.target.value);
+      }
+      renderProducts();
+    });
+  });
+  
+  // Price range listener
+  const priceRange = document.getElementById('priceRange');
+  const priceValue = document.getElementById('priceValue');
+  if (priceRange) {
+    priceRange.addEventListener('input', (e) => {
+      maxPrice = parseInt(e.target.value);
+      priceValue.textContent = maxPrice;
+      renderProducts();
+    });
+  }
+  
+  // Sort listener
+  const sortSelect = document.getElementById('sortBy');
+  if (sortSelect) {
+    sortSelect.addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+  }
+  
+  // URL parameter handling for category
+  const urlParams = new URLSearchParams(window.location.search);
+  const catParam = urlParams.get('cat');
+  if (catParam) {
+    const checkbox = document.querySelector(`[data-category="${catParam}"]`);
+    if (checkbox) {
+      checkbox.checked = true;
+      activeCategories.add(catParam);
+    }
+  }
+  
+  // Initialize with loading skeleton
+  const skeleton = document.getElementById('productGridSkeleton');
+  const grid = document.getElementById('productGrid');
+  
+  if (skeleton && grid) {
+    setTimeout(() => {
+      renderProducts();
+      grid.style.display = 'grid';
+      skeleton.style.display = 'none';
+    }, 300);
+  }
+  
+  // Newsletter handler
+  window.handleNewsletter = function(form) {
+    const email = form.querySelector('input').value;
+    const msg = document.getElementById('newsletterMsg');
+    let subscribers = JSON.parse(localStorage.getItem('tch_newsletter') || '[]');
+    if (subscribers.includes(email)) {
+      msg.textContent = 'Already subscribed';
+      msg.style.color = '#ff6b6b';
+    } else {
+      subscribers.push(email);
+      localStorage.setItem('tch_newsletter', JSON.stringify(subscribers));
+      msg.textContent = 'Subscribed! Check your inbox for 10% off.';
+      msg.style.color = '#4ade80';
+      form.querySelector('input').value = '';
+    }
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+  };
+  
+  // Free shipping message in cart
+  function updateFreeShippingMessage() {
+    const cart = getCart();
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const msg = document.getElementById('freeShippingMsg');
+    if (!msg) return;
+    if (total >= 50) {
+      msg.textContent = 'You qualify for free shipping';
+    } else {
+      msg.textContent = `Add US$${(50 - total).toFixed(2)} more for free shipping`;
+    }
+  }
+  
+  const originalRenderCart = window.renderCart;
+  window.renderCart = function() {
+    if (originalRenderCart) originalRenderCart();
+    updateFreeShippingMessage();
+  };
+  
+  setTimeout(() => {
+    updateFreeShippingMessage();
+  }, 100);
+</script>
+</body>
+</html>

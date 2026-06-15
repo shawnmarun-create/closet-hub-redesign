@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — The Closet Hub</title>
+<meta name="description" content="The story behind The Closet Hub — a Harare streetwear boutique built for the culture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* About page specific styles */
+  
+  /* Hero section */
+  .about-hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .about-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 24px;
+    color: white;
+  }
+  
+  .about-hero__title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 120px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  
+  .about-hero__sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  /* Story section */
+  .story-section {
+    padding: 100px 0;
+  }
+  
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  
+  .story-grid--reverse {
+    direction: rtl;
+  }
+  
+  .story-grid--reverse .story-text {
+    direction: ltr;
+  }
+  
+  .story-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+  
+  .story-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  
+  .story-text p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  
+  .story-text .signature {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--accent);
+    margin-top: 32px;
+  }
+  
+  /* Values section */
+  .values-section {
+    background: var(--soft);
+    padding: 100px 0;
+  }
+  
+  .values-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .values-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  
+  .values-header p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  
+  .value-card {
+    text-align: center;
+    padding: 40px 24px;
+    background: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+  
+  .value-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .value-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+  }
+  
+  .value-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  
+  .value-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  
+  /* Team section */
+  .team-section {
+    padding: 100px 0;
+  }
+  
+  .team-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .team-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  
+  .team-header p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+  
+  .team-card {
+    text-align: center;
+  }
+  
+  .team-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    margin-bottom: 20px;
+    filter: grayscale(20%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  
+  .team-card:hover .team-image {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+  }
+  
+  .team-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  .team-card p {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  /* CTA section */
+  .cta-section {
+    background: var(--ink);
+    padding: 80px 0;
+    text-align: center;
+  }
+  
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 16px;
+  }
+  
+  .cta-section p {
+    color: #bdbdbd;
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+  
+  .cta-section .btn {
+    background: white;
+    color: var(--ink);
+    border: none;
+  }
+  
+  .cta-section .btn:hover {
+    background: var(--accent);
+    color: white;
+  }
+  
+  /* Responsive */
+  @media (max-width: 860px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    .story-grid--reverse {
+      direction: ltr;
+    }
+    
+    .values-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+    
+    .story-text h2 {
+      font-size: 36px;
+    }
+    
+    .values-header h2,
+    .team-header h2,
+    .cta-section h2 {
+      font-size: 40px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .about-hero__title {
+      font-size: 48px;
+    }
+    
+    .about-hero__sub {
+      font-size: 14px;
+    }
+  }
+  
+  /* Back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .back-to-top.show {
+    display: flex;
+  }
+  
+  .back-to-top:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+  }
+  
+  /* Progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--accent);
+    z-index: 1001;
+    transition: width 0.1s ease;
+  }
+  
+  /* Free shipping message */
+  .free-shipping-msg {
+    font-size: 11px;
+    color: var(--accent);
+    text-align: center;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"></div>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</div>
+
+<!-- Announcement Bar -->
+<div class="announce">
+  <strong>LAST DAY</strong> Get $20 off $99+ orders · Use code: SUMMER · Ends in <span id="countdown">00:00:00</span>
+  <a href="shop.html">Shop Now →</a>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header__bar">
+    <a href="index.html" class="brand">The Closet<span>.</span>Hub</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="shop.html?cat=sneakers">Sneakers</a>
+      <a href="shop.html?cat=tees">Tees</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="icon-btn hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="about-hero" style="background-image: url('images/about-story.jpg');">
+  <div class="about-hero__content">
+    <h1 class="about-hero__title">Built for the culture</h1>
+    <p class="about-hero__sub">The Closet Hub started in Harare with a simple idea — give the streets here the same access to fresh, well-curated drip as anywhere else in the world.</p>
+  </div>
+</section>
+
+<!-- Story Section 1 -->
+<section class="story-section container">
+  <div class="story-grid">
+    <img class="story-image" src="images/about-story-1.jpg" alt="The Closet Hub story" onerror="this.src='https://static.wixstatic.com/media/c837a6_ec05254900db45a6b6e96455efcfb5e4~mv2.jpg/v1/fill/w_800,h_1000,fp_0.50_0.33,q_85/file.jpg'">
+    <div class="story-text">
+      <h2>Our story</h2>
+      <p>We started in 2023 with a single rail of tees and a phone full of DMs. What began as a passion project quickly grew into something bigger — a movement for those who appreciate quality streetwear without the inflated prices or wait times.</p>
+      <p>Today, The Closet Hub stocks tees, hoodies, denim, sneakers and accessories from the labels you actually want — Corteiz, Nike, New Balance, Vans, and our own essentials line. Every piece is hand-picked, every drop is intentional.</p>
+      <p>We move fast on drops, we keep prices in USD so you know what you're paying, and we ship across Zimbabwe. No gimmicks. Just good product and real service.</p>
+      <div class="signature">— The Closet Hub Team</div>
+    </div>
+  </div>
+</section>
+
+<!-- Story Section 2 -->
+<section class="story-section container">
+  <div class="story-grid story-grid--reverse">
+    <img class="story-image" src="images/about-story-2.jpg" alt="What we stand for" onerror="this.src='https://static.wixstatic.com/media/c837a6_b9fc2bbc71ab44aaa4bbebc588b14c59~mv2.jpg/v1/fill/w_800,h_1000,fp_0.51_0.36,q_85/file.jpg'">
+    <div class="story-text">
+      <h2>What we stand for</h2>
+      <p>Local first. Quality always. Style without the markup. We don't chase trends for the sake of it — we stock pieces that earn their place in your rotation and stay there.</p>
+      <p>Every product is tested, worn, and approved by our team before it hits the site. If we wouldn't wear it, we won't sell it. That's the promise.</p>
+      <a class="btn" href="shop.html" style="margin-top: 16px;">Shop the drop →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="values-section">
+  <div class="container">
+    <div class="values-header">
+      <h2>How we move</h2>
+      <p>Three principles that guide everything we do</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2z"/></svg>
+        </div>
+        <h3>Curated</h3>
+        <p>Every product is hand-picked by our team. No filler, no dead stock. Just pieces that matter.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Transparent</h3>
+        <p>USD pricing with no surprises. Pay how you want — cash, EcoCash, transfer. What you see is what you pay.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 3L3 13h5v8h8v-8h5L13 3z"/></svg>
+        </div>
+        <h3>Fast shipping</h3>
+        <p>24-hour delivery in Harare and 2–4 days to the rest of Zimbabwe. We don't keep you waiting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section container">
+  <div class="team-header">
+    <h2>The team</h2>
+    <p>The people behind the movement</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <img class="team-image" src="images/team-1.jpg" alt="Team member" onerror="this.src='https://static.wixstatic.com/media/c837a6_ec05254900db45a6b6e96455efcfb5e4~mv2.jpg/v1/fill/w_400,h_400,fp_0.50_0.33,q_85/file.jpg'">
+      <h3>Tatenda M.</h3>
+      <p>Founder</p>
+    </div>
+    <div class="team-card">
+      <img class="team-image" src="images/team-2.jpg" alt="Team member" onerror="this.src='https://static.wixstatic.com/media/6e2d76_0a57ee1ed9ac492db87cc7b6b3a916e9~mv2.jpeg/v1/fill/w_400,h_400/file.jpeg'">
+      <h3>Rudo K.</h3>
+      <p>Head of Curation</p>
+    </div>
+    <div class="team-card">
+      <img class="team-image" src="images/team-3.jpg" alt="Team member" onerror="this.src='https://static.wixstatic.com/media/c837a6_b9fc2bbc71ab44aaa4bbebc588b14c59~mv2.jpg/v1/fill/w_400,h_400,fp_0.51_0.36,q_85/file.jpg'">
+      <h3>Simba N.</h3>
+      <p>Operations</p>
+    </div>
+    <div class="team-card">
+      <img class="team-image" src="images/team-4.jpg" alt="Team member" onerror="this.src='https://static.wixstatic.com/media/6e2d76_13679d94efe84435b2a849151f5fa5cb~mv2.jpeg/v1/fill/w_400,h_400/file.jpeg'">
+      <h3>Mai C.</h3>
+      <p>Customer Experience</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Join the movement</h2>
+    <p>Be the first to know about drops, restocks, and exclusive deals.</p>
+    <form class="newsletter" style="max-width: 400px; margin: 0 auto;" onsubmit="event.preventDefault(); handleNewsletter(this);">
+      <input type="email" required placeholder="Your email address">
+      <button type="submit">Subscribe →</button>
+    </form>
+    <div id="newsletterMsg" style="font-size:12px;margin-top:16px;color:#4ade80;display:none"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="brand">The Closet<span>.</span>Hub</div>
+        <p>Harare's home for fresh streetwear essentials. Locally curated, globally inspired.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?cat=sneakers">Sneakers</a>
+        <a href="shop.html?cat=tees">Tees</a>
+        <a href="shop.html?cat=accessories">Accessories</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Contact</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div>
+        <h4>About</h4>
+        <a href="about.html">Our story</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="footer__sub">
+      <span>© <script>document.write(new Date().getFullYear())</script> The Closet Hub · Harare, Zimbabwe</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<aside class="drawer" aria-hidden="true">
+  <div class="drawer__overlay"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h3>Your bag</h3>
+      <button class="icon-btn" data-close-cart aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="total"><span>Total</span><span>US$0.00</span></div>
+      <div id="freeShippingMsg" class="free-shipping-msg"></div>
+      <button class="btn" onclick="alert('Demo checkout — wire to your payment provider')">Checkout →</button>
+    </div>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) progressBar.style.width = scrolled + '%';
+  });
+  
+  // Back to top
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+  
+  // Countdown
+  function startCountdown() {
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+    const cd = document.getElementById('countdown');
+    if (!cd) return;
+    function tick() {
+      const diff = Math.max(0, end - new Date());
+      const h = String(Math.floor(diff / 3.6e6)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3.6e6) / 6e4)).padStart(2, '0');
+      const s = String(Math.floor((diff % 6e4) / 1e3)).padStart(2, '0');
+      cd.textContent = `${h}:${m}:${s}`;
+    }
+    tick(); setInterval(tick, 1000);
+  }
+  startCountdown();
+  
+  // Newsletter handler
+  window.handleNewsletter = function(form) {
+    const email = form.querySelector('input').value;
+    const msg = document.getElementById('newsletterMsg');
+    let subscribers = JSON.parse(localStorage.getItem('tch_newsletter') || '[]');
+    if (subscribers.includes(email)) {
+      msg.textContent = 'Already subscribed';
+      msg.style.color = '#ff6b6b';
+    } else {
+      subscribers.push(email);
+      localStorage.setItem('tch_newsletter', JSON.stringify(subscribers));
+      msg.textContent = 'Subscribed! Check your inbox for 10% off.';
+      msg.style.color = '#4ade80';
+      form.querySelector('input').value = '';
+    }
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+  };
+  
+  // Free shipping message in cart
+  function updateFreeShippingMessage() {
+    const cart = getCart();
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const msg = document.getElementById('freeShippingMsg');
+    if (!msg) return;
+    if (total >= 50) {
+      msg.textContent = 'You qualify for free shipping';
+    } else {
+      msg.textContent = `Add US$${(50 - total).toFixed(2)} more for free shipping`;
+    }
+  }
+  
+  const originalRenderCart = window.renderCart;
+  window.renderCart = function() {
+    if (originalRenderCart) originalRenderCart();
+    updateFreeShippingMessage();
+  };
+  
+  setTimeout(() => {
+    updateFreeShippingMessage();
+  }, 100);
+</script>
+</body>
+</html>
